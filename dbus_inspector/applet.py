@@ -8,7 +8,7 @@ from __future__ import annotations
 
 APPLET_ID = "linspectacles-dbus-inspector"
 APPLET_NAME = "D-Bus Inspector"
-APPLET_VERSION = "0.0.9"
+APPLET_VERSION = "0.1.0"
 APPLET_AUTHOR = "brunonlinespace"
 APPLET_EDITOR = "brunonlinespace"
 APPLET_PUBLISHER = "brunonlinespace"

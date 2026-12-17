@@ -4,21 +4,21 @@
 
 D-Bus Inspector is a graphical read-only explorer for the Linux system and session D-Bus. It exposes names, live connections, object paths, interfaces and declared members while deliberately avoiding service activation, arbitrary method calls and traffic monitoring.
 
-Current release: **0.0.9**
+Current release: **0.1.0**
 
 Repository: <https://github.com/linspectacles/dbus-inspector>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/dbus-inspector.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/dbus-inspector.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/dbus-inspector.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/dbus-inspector.png"
       alt="D-Bus Inspector screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What D-Bus Inspector is
+## Overview
 
 D-Bus Inspector is designed to make the object model of an **already-running D-Bus environment** inspectable without turning the application into a D-Bus command console.
 
@@ -53,7 +53,7 @@ Object paths are discovered through D-Bus introspection against the selected run
 
 Property reads use `org.freedesktop.DBus.Properties.Get` only after explicit user action. Declared UNIX_FD (`h`) and Variant-bearing (`v`) property types are intentionally not read in this release.
 
-## Data sources and transport
+## Data sources and acquisition
 
 D-Bus Inspector talks directly to D-Bus through `libsystemd` sd-bus. Important calls include:
 
@@ -68,13 +68,13 @@ D-Bus Inspector talks directly to D-Bus through `libsystemd` sd-bus. Important c
 
 `/proc/<pid>/comm` and `/proc/<pid>/status` provide limited process-label/group context only.
 
-## Interface and export
+## Interface
 
 The top row contains the current View, contextual inspection actions, Refresh and Options. Contextual buttons are hidden when they do not apply rather than being presented as permanently disabled commands.
 
 Search, view-specific filtering and the System/Session bus selector sit on the second row. Export uses only already-acquired records and does not trigger deeper inspection.
 
-## Read-only guarantees
+## Read-only and scope boundaries
 
 There is no `StartServiceByName`, arbitrary method invocation, `Properties.Set`, `Properties.GetAll`, bus-name request/release, activation-environment modification, bus reload, signal subscription, `BecomeMonitor`, eavesdropping or traffic capture.
 
@@ -86,6 +86,8 @@ There is no `StartServiceByName`, arbitrary method invocation, `Properties.Set`,
 | Toggle Horizontal / Vertical details layout | `Ctrl+L` |
 | Refresh active inventory / snapshot | `Shift+F5` |
 | Options | `Ctrl+/` |
+| Toggle inventory | `Ctrl+I` |
+| Inspect selected item, where available | `F4` |
 
 The in-application interface remains authoritative for context-specific actions that do not have a global shortcut.
 
@@ -99,6 +101,8 @@ The current source is directly runnable on Linux. Runtime requirements are delib
 - `libsystemd.so.0`, used directly through sd-bus.
 
 A local virtual environment is a straightforward way to run the applet without installing its Python GUI dependency into the system Python environment:
+
+The standalone launcher imports the `linspectacles_dbus_inspector` package. If your extracted source folder has a different name (for example, `dbus-inspector-main` after downloading from GitHub), rename it to `linspectacles_dbus_inspector` first. Run the following commands from its parent directory:
 
 ```bash
 python3 -m venv .venv
@@ -128,14 +132,15 @@ The applet source is contained in:
 ```text
 linspectacles_dbus_inspector/
 ├── __init__.py
-├── standalone.py
-├── LICENSE
 ├── applet.json
+├── LICENSE
 ├── README.md
+├── standalone.py
 └── dbus_inspector/
-    ├── applet.py
+    ├── __init__.py
     ├── _metadata_semantics.py
     ├── _support.py
+    ├── applet.py
     ├── dbus_backend.py
     ├── icon.png
     └── README.md
@@ -145,7 +150,7 @@ linspectacles_dbus_inspector/
 
 ## Configuration
 
-UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. The exact persisted presentation fields depend on the applet, but are limited to UI/inspection presentation state such as view/filter choices, columns, sorting, splitter/layout state and Metadata Details where implemented.
+UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. D-Bus Inspector saves the bus and view, per-view filters, column widths and visibility, Connections sorting, splitter sizes for each layout, and Metadata Details visibility and layout.
 
 The applet does not use configuration persistence as a path to modify the inspected Linux subsystem.
 
@@ -161,6 +166,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/dbus-inspector>
 - Issues: <https://github.com/linspectacles/dbus-inspector/issues>
 

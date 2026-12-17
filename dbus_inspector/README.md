@@ -1,4 +1,4 @@
-# D-Bus Inspector 0.0.9
+# D-Bus Inspector 0.1.0
 
 A read-only LinSpectacles applet for inspecting the Linux system and session message buses without becoming a command console or live bus monitor.
 
